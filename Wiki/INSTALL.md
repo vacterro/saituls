@@ -35,7 +35,7 @@ powershell -ExecutionPolicy Bypass -File .\Installers\INSTALL_ALL.PS1
 ```
 
 `INSTALL_ALL.PS1` imports every active `Registry\*.REG` except `*_REM*`,
-`*_UTF16*`, `*_REWRITTEN*` and `FFMPEG.REG`: 14 install files. It substitutes
+`*_UTF16*`, `*_REWRITTEN*` and `FFMPEG.REG`: 12 install files. It substitutes
 `%%ROOT%%` in a temporary copy, imports through `reg.exe`, and checks the child
 exit code. The path-bearing registry files are relocation-proof, but a raw
 `reg import` bypasses the substitution and creates broken commands.

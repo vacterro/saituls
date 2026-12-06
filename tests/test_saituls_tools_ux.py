@@ -216,8 +216,8 @@ def main():
     check('every OTHER TOOLS row uses a mode the shell handles', not unknown, unknown)
     dead = []
     for label, script, mode in tool_rows:
-        if mode in ('saipatch', 'saipatch-settings', 'saipatch-queue-viewer',
-                    'scenarios', 'secureapps', 'consoles', 'shelldoctor', 'saispin-settings', 'saiopt', 'none'):
+        if mode in ('scenarios', 'secureapps', 'consoles', 'shelldoctor',
+                    'saispin-settings', 'saiopt', 'none'):
             continue
         if not os.path.exists(os.path.join(ROOT, 'Scripts', script)):
             dead.append((label, script))
@@ -232,7 +232,7 @@ def main():
     check('SAISPIN Settings has a non-elevated Tools launcher',
           os.path.exists(os.path.join(ROOT, 'Scripts', 'saispin_settings.ps1'))
           and '"ToolSaiSpinSettings", "saispin_settings.ps1", "saispin-settings"' in src
-          and 'if (mode == "saispin-settings")' in section(src, 'void LaunchTool(', '// SAIPATCH:'))
+          and 'if (mode == "saispin-settings")' in section(src, 'void LaunchTool(', '// SECURE APPS / AI CONSOLES:'))
 
     # ------------------------------------------------- Registry verb closure --
     reg_dir = os.path.join(ROOT, 'Registry')

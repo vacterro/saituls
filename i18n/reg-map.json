@@ -41,9 +41,6 @@
     "Аудио (с датой)": "dl_yt.sub_audio_dated",
     "Аудио (плейлист)": "dl_yt.sub_audio_playlist"
   },
-  "PACK.REG": {
-    "Упаковать в папку": "menu.pack"
-  },
   "COPY_PATH.REG": {
     "COPY PATH": "menu.copy_path"
   },
@@ -61,9 +58,6 @@
   },
   "NEW_PROJ.REG": {
     "NEW PROJ": "menu.new_proj"
-  },
-  "PS_ADMIN.REG": {
-    "PS ADMIN": "menu.ps_admin"
   },
   "TAKE_OWN.REG": {
     "TAKE OWN": "menu.take_own"

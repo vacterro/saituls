@@ -12,7 +12,6 @@ contracts.
 | `DL_YT.CMD` / `DL_YT.PS1` | YouTube download. `DL_YT.PS1` is the GUI worker; both resolve `Bin\`, bundled Deno, yt-dlp and aria2. The first path argument selects `audio`, `video`, `audiodated`, `videodated`, `audioplaylist` or `videoplaylist`; the second is the destination folder. |
 | `MERGE_AUD.CMD` / `MERGE_AUD.PS1` | Require exactly two audio streams, preserve video, subtitles, data and attachments by stream copy, write a unique scratch output, validate it with ffprobe, then atomically replace the source only on success. |
 | `NEW_PROJ.CMD` | Creates `_new_project\ae`, `_new_project\c4d`, `_new_project\_output` and `_new_project\_input`. |
-| `PACK.PYW` | Packs the selected file/folder into `base_Packed`, adding a counter suffix on collision. |
 | `DEL_DUP.PYW` | Previews partial/full SHA-256 duplicates, then deletes only confirmed redundant copies. Final disposition is handle-based; no pathname unlink fallback. |
 | `DEL_EMPTY.PYW` | Confirms, walks bottom-up, and removes empty directories. Failures are logged, not swallowed. |
 | `DEL_SAME.PYW` | Confines flattening to the selected root, refuses reparse points, uses same-volume rename, and uses collision-safe names. |
@@ -166,6 +165,11 @@ with real task-state inspection, last-check reporting and Repair. Tests:
 `tests/test_accounts_tab.ps1`, `tests/test_accounts_runtime.ps1`.
 
 ## SAIPATCH and migrated tools (`Scripts/saipatch/`)
+
+SAIPATCH is a standalone tool set: the OpenCode Patcher, Settings and Queue
+Viewer buttons were removed from the SAITULS Tools tab. Run `patcher.ps1`,
+`settings.ps1` or `queue.ps1` directly; `clipboard+.pyw` remains the Safe Copy
+dependency used by the shell.
 
 `patcher.ps1` is generic and patch-agnostic. `opencode-queue-mode` stages an
 OpenCode server plugin; it never edits the OpenCode binary. States are

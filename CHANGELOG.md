@@ -1,5 +1,14 @@
 ## Unreleased
 
+### Removed
+
+- **Unused Tools-tab buttons and Explorer menu entries (T-475).** Removed
+  OpenCode Patcher, OpenCode Settings, OpenCode Queue Viewer, Pack File, Pack
+  Folder and PS Admin from SAITULS. The PACK and PS_ADMIN Explorer install
+  files are gone; their `_REM` cleanup files remain so existing keys can be
+  removed. The SAIPATCH engine, its Queue Viewer and `clipboard+.pyw` stay
+  available standalone (Safe Copy keeps using the clipboard helper).
+
 ### Added
 
 - **SAIPEN readiness measured by the managed account's own token (T-287).**

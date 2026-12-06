@@ -427,8 +427,6 @@ class SaitulsIntegrationTests(unittest.TestCase):
 
     def test_existing_tool_entries_are_unchanged(self):
         for entry in (("ToolPatcher", "OpenCode Patcher", "saipatch", "saipatch"),
-                      ("ToolOpenCodeSettings", "OpenCode Settings", "saipatch", "saipatch-settings"),
-                      ("ToolQueueViewer", "OpenCode Queue Viewer", "saipatch", "saipatch-queue-viewer"),
                       ("ToolScenarios", "Scenarios", "scenarios", "scenarios"),
                       ("ToolDelJunk", "Del Junk", "DEL_JUNK.PYW", "folder")):
             self.assert_tool_entry(*entry)

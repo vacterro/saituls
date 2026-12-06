@@ -1,7 +1,7 @@
 # Registry catalog
 
 All context-menu entries live under `Registry/`. The default install set is the
-14 files below. `*_REM*`, `*_UTF16*`, `*_REWRITTEN*` and `FFMPEG.REG` are
+12 files below. `*_REM*`, `*_UTF16*`, `*_REWRITTEN*` and `FFMPEG.REG` are
 excluded. Each installed feature has a matching removal file.
 
 | File | Menu label | Hive / key | Function |
@@ -17,15 +17,12 @@ excluded. Each installed feature has a matching removal file.
 | `MERGE_AUD.REG` | MERGE AUD | `HKCR\*\shell\MergeAudioTracks` | Merge exactly two audio streams, preserve other streams, validate, then replace |
 | `MKV_FIX.REG` | Compress to MP4 / Compress to AV1 | `HKCU\...\SystemFileAssociations\.mkv` | Re-mux to MP4 or re-encode to AV1 through the shared media runner |
 | `NEW_PROJ.REG` | NEW PROJ | `HKCR\Directory\Background\shell\CreateNewProjectFolder` | Create `_new_project` with `ae`, `c4d`, `_input` and `_output` |
-| `PACK.REG` | Pack Into Folder | `HKCR\*\shell\PackIntoFolder` | Pack the selected file or folder into a collision-safe adjacent folder |
-| `PS_ADMIN.REG` | PS ADMIN | `HKCR\Directory\Background\shell\OpenPowerShellAdmin` | Open PowerShell as administrator in the selected folder |
 | `TAKE_OWN.REG` | TAKE OWN | `HKCR\*\shell\TakeOwnership` | Assign ownership of the selected item to the current user |
 | `TOGGLE_HID.REG` | Hidden Files | `HKCR\Directory\Background\shell\HiddenFiles` | Toggle hidden-file visibility |
 
 ## Encoding and relocation
 
-- `MKV_FIX.REG`, `FFMPEG_MENU.REG`, `DL_YT.REG` and `PACK.REG` are UTF-16 LE
-  with BOM because their labels contain non-ASCII text. The remaining active
+- `MKV_FIX.REG`, `FFMPEG_MENU.REG` and `DL_YT.REG` are UTF-16 LE with BOM because their labels contain non-ASCII text. The remaining active
   files are ANSI/ASCII.
 - Path-bearing command values use `%%ROOT%%`; the token is replaced with the
   escaped toolkit root at import time. Never import these files with a raw

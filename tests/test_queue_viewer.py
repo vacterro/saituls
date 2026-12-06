@@ -1328,27 +1328,6 @@ class TestLaunchContract(unittest.TestCase):
         self.assertNotIn("$PyScript = Join-Path $ScriptDir 'queue_manager.pyw'", src)
         self.assertIn("LEGACY DIRECT-DB TOOL", src)
 
-    def test_02_saituls_exposes_queue_viewer_tool(self):
-        """SAITULS exposes OpenCode Queue Viewer through the normal tool surface.
-
-        ToolDefs columns are localization KEYS (``AccountsLoc.T(ToolDefs[i, 0])``)
-        rather than literal labels, so matching on the old English literal found
-        nothing and reported a wired tool as missing. The binding that actually
-        proves the button exists is exactly one row naming the viewer's launcher
-        mode, carrying the viewer's own label key.
-        """
-        root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-        with open(os.path.join(root, "SAITULS.cs"), encoding="utf-8") as f:
-            src = f.read()
-        rows = [line.strip() for line in src.splitlines()
-                if line.strip().startswith("{")]
-        viewer_rows = [row for row in rows if '"saipatch-queue-viewer"' in row]
-        self.assertEqual(len(viewer_rows), 1, viewer_rows)
-        self.assertIn('"ToolQueueViewer"', viewer_rows[0])
-        # and the key resolves to the operator-facing name
-        self.assertIn('{ "ToolQueueViewer", "OpenCode Queue Viewer" }', src)
-        self.assertIn('"queue.ps1"', src)
-
     def test_27_no_queue_core_mutation_usage(self):
         """No queue-viewer production module imports or calls queue_core mutation functions."""
         root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Scripts", "saipatch"))

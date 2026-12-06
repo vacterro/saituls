@@ -531,7 +531,6 @@ namespace Saituls
             { "menu.ffmpeg", "Действия FFmpeg" },
             { "menu.repair_mkv", "Исправить MKV" },
             { "menu.toggle_hid", "Показать / скрыть файлы" },
-            { "MenuPsAdmin", "PowerShell (админ)" },
             { "FaOn", "Автоматизация: ВКЛ" },
             { "FaOff", "Автоматизация: ВЫКЛ" },
             { "FaPausedAll", "Вся автоматизация приостановлена." },
@@ -583,7 +582,6 @@ namespace Saituls
             { "menu.merge_aud", "Слияние аудиодорожек" },
             { "menu.new_proj", "Создать папку нового проекта" },
             { "menu.take_own", "Взять владение" },
-            { "menu.pack", "Упаковать в папку" },
             { "MediaHdr", "МЕДИА" },
             { "AppDescription", "настольные инструменты" },
             { "SettingsSavedHint", "Изменения сохраняются автоматически." },
@@ -607,18 +605,12 @@ namespace Saituls
             { "SafeCopy", "Safe Copy" },
             { "OtherTools", "ДРУГИЕ ИНСТРУМЕНТЫ" },
             { "ToolNewProject", "Новый проект" },
-            { "ToolPackFile", "Упаковать файл" },
-            { "ToolPackFolder", "Упаковать папку" },
             { "ToolDelEmpty", "Удалить пустые" },
             { "ToolDelDup", "Удалить дубликаты" },
             { "ToolDelSame", "Удалить одноимённые" },
             { "ToolDelJunk", "Удалить мусор" },
-            { "ToolPsAdmin", "PowerShell (админ)" },
             { "ToolItemList", "Список элементов" },
             { "ToolItemTree", "Дерево элементов" },
-            { "ToolPatcher", "Патчер OpenCode" },
-            { "ToolOpenCodeSettings", "Настройки OpenCode" },
-            { "ToolQueueViewer", "Очередь OpenCode" },
             { "ToolScenarios", "Сценарии" },
             { "ToolSecureApps", "Защищённые приложения" },
             { "ToolSaiSpinSettings", "Настройки SAISPIN" },
@@ -1078,7 +1070,6 @@ namespace Saituls
             { "menu.ffmpeg", "FFmpeg actions" },
             { "menu.repair_mkv", "Repair MKV" },
             { "menu.toggle_hid", "Show / hide files" },
-            { "MenuPsAdmin", "PowerShell as admin" },
             { "FaOn", "Automation: ON" },
             { "FaOff", "Automation: OFF" },
             { "FaPausedAll", "All automation is paused." },
@@ -1130,7 +1121,6 @@ namespace Saituls
             { "menu.merge_aud", "Merge Audio Tracks" },
             { "menu.new_proj", "Create New Project Folder" },
             { "menu.take_own", "Take Ownership" },
-            { "menu.pack", "Pack Into Folder" },
             { "MediaHdr", "MEDIA" },
             { "AppDescription", "desktop toolkit" },
             { "SettingsSavedHint", "Changes are saved automatically." },
@@ -1154,18 +1144,12 @@ namespace Saituls
             { "SafeCopy", "Safe Copy" },
             { "OtherTools", "OTHER TOOLS" },
             { "ToolNewProject", "New Project" },
-            { "ToolPackFile", "Pack File" },
-            { "ToolPackFolder", "Pack Folder" },
             { "ToolDelEmpty", "Del Empty" },
             { "ToolDelDup", "Del Dup" },
             { "ToolDelSame", "Del Same" },
             { "ToolDelJunk", "Del Junk" },
-            { "ToolPsAdmin", "PS Admin" },
             { "ToolItemList", "Item List" },
             { "ToolItemTree", "Item Tree" },
-            { "ToolPatcher", "OpenCode Patcher" },
-            { "ToolOpenCodeSettings", "OpenCode Settings" },
-            { "ToolQueueViewer", "OpenCode Queue Viewer" },
             { "ToolScenarios", "Scenarios" },
             { "ToolSecureApps", "Secure Apps" },
             { "ToolSaiSpinSettings", "SAISPIN Settings" },
@@ -3688,13 +3672,13 @@ namespace Saituls
         // Registry feature list
         string[] RegFeatures = {
             "COPY_PATH", "DEL_DUP", "DEL_EMPTY", "DEL_JUNK", "DEL_SAME", "DL_YT",
-            "FFMPEG_MENU", "MERGE_AUD", "MKV_FIX", "NEW_PROJ", "PACK",
-            "PS_ADMIN", "TAKE_OWN", "TOGGLE_HID"
+            "FFMPEG_MENU", "MERGE_AUD", "MKV_FIX", "NEW_PROJ",
+            "TAKE_OWN", "TOGGLE_HID"
         };
         string[] RegLabels = {
             "menu.copy_path", "menu.del_dup", "menu.del_empty", "menu.del_junk", "menu.del_same", "menu.dl_yt",
-            "menu.ffmpeg", "menu.merge_aud", "menu.repair_mkv", "menu.new_proj", "menu.pack",
-            "MenuPsAdmin", "menu.take_own", "menu.toggle_hid"
+            "menu.ffmpeg", "menu.merge_aud", "menu.repair_mkv", "menu.new_proj",
+            "menu.take_own", "menu.toggle_hid"
         };
         bool[] FeatureChecked;
         List<Rectangle> MenuCheckRects = new List<Rectangle>();
@@ -6063,30 +6047,16 @@ namespace Saituls
         //   "file"   = ask for a file, pass it as %1
         string[,] ToolDefs = {
             { "ToolNewProject",  "NEW_PROJ.CMD",     "folder" },
-            { "ToolPackFile",    "PACK.PYW",         "file"   },
-            { "ToolPackFolder",  "PACK.PYW",         "folder" },
             { "ToolDelEmpty",    "DEL_EMPTY.PYW",    "folder" },
             { "ToolDelDup",      "DEL_DUP.PYW",      "folder" },
             { "ToolDelSame",     "DEL_SAME.PYW",     "folder" },
             { "ToolDelJunk",     "DEL_JUNK.PYW",     "folder" },
-            { "ToolPsAdmin",     "powershell.exe",   "none"   },
             // Item List / Item Tree: the shared first-party engine
             // (Scripts\item_tools.py) in its two modes. The shell only picks
             // the target and the output path, runs the worker hidden and
             // reports the real result -- no traversal logic lives here.
             { "ToolItemList",    "item_tools.py",    "itemlist" },
             { "ToolItemTree",    "item_tools.py",    "itemtree" },
-            // OpenCode Patcher: the ONLY SAIPATCH surface in SAITULS. The button
-            // launches the standalone patcher (Scripts\saipatch\patcher.ps1);
-            // all patch logic lives there, never here.
-            { "ToolPatcher", "saipatch",     "saipatch" },
-            // OpenCode Settings: the SAIPATCH completion-sound settings GUI
-            // (Scripts\saipatch\settings.ps1). Same boundary as the patcher.
-            { "ToolOpenCodeSettings", "saipatch",    "saipatch-settings" },
-            // OpenCode Queue Viewer: the SAIPATCH read-only queue cockpit
-            // (Scripts\saipatch\queue.ps1 -> queue_viewer.pyw). Same SAIPATCH
-            // boundary; no patch Apply/Restore controls live in the Viewer.
-            { "ToolQueueViewer", "saipatch", "saipatch-queue-viewer" },
             // Scenarios: the ONLY surface for the migrated _SCENARIOS collection.
             // One button launches the dedicated data-driven launcher
             // (Scripts\scenarios\SCENARIOS.ps1); no scenario logic lives here.
@@ -6244,8 +6214,8 @@ namespace Saituls
             cy += 20;
             int cols = 3;
             int cx = x;
-            // Three columns across the full width: "OpenCode Queue Viewer" and
-            // friends fit on one line instead of wrapping into a clipped pair.
+            // Three columns across the full width, so every tool label fits on
+            // one line instead of wrapping into a clipped pair.
             int toolW = (w - (cols - 1) * gap) / cols;
             for (int i = 0; i < ToolDefs.GetLength(0); i++)
             {
@@ -10392,38 +10362,6 @@ static Dictionary<string, object> ParseEnv(string json)
                 catch (Exception ex)
                 {
                     SaitulsDialog.Show("Could not start SAISPIN Settings:\n" + ex.Message, "SAITULS");
-                }
-                return;
-            }
-
-            // SAIPATCH: launch the standalone patcher and exit. SAITULS owns no
-            // patch logic -- a missing patcher is a visible error, not silence.
-            if (mode == "saipatch" || mode == "saipatch-settings" || mode == "saipatch-queue-viewer")
-            {
-                string saipatchScript;
-                if (mode == "saipatch-settings")
-                    saipatchScript = Path.Combine(root, "Scripts", "saipatch", "settings.ps1");
-                else if (mode == "saipatch-queue-viewer")
-                    saipatchScript = Path.Combine(root, "Scripts", "saipatch", "queue.ps1");
-                else
-                    saipatchScript = Path.Combine(root, "Scripts", "saipatch", "patcher.ps1");
-                if (!File.Exists(saipatchScript))
-                {
-                    SaitulsDialog.Show("SAIPATCH is missing:\n" + saipatchScript, "SAITULS");
-                    return;
-                }
-                try
-                {
-                    Process.Start(new ProcessStartInfo("powershell.exe")
-                    {
-                        Arguments = "-NoLogo -NoProfile -ExecutionPolicy Bypass -File \"" + saipatchScript + "\"",
-                        WorkingDirectory = Path.GetDirectoryName(saipatchScript),
-                        UseShellExecute = false
-                    });
-                }
-                catch (Exception ex)
-                {
-                    SaitulsDialog.Show("Could not start SAIPATCH:\n" + ex.Message, "SAITULS");
                 }
                 return;
             }
