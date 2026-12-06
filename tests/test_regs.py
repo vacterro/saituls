@@ -5,7 +5,7 @@ Run:  python tests/test_regs.py
 Exit: 0 = all PASS, 1 = failures.
 
   Checks:
-  1. install-set .REG parse (file header), count == 14
+  1. install-set .REG parse (file header), count == 12
   2. encoding rule: non-ASCII .REG must be UTF-16 LE + BOM; ASCII any
   3. every drive path referenced by install regs / scripts / bin wrappers resolves
   4. i18n: 33 locale string files, identical key set (parity)
@@ -68,7 +68,7 @@ def main():
             fails += 1
 
     regs = install_regs()
-    check('install-set size == 14', len(regs) == 14, str(len(regs)))
+    check('install-set size == 12', len(regs) == 12, str(len(regs)))
 
     all_paths = []
     hardcoded = []
@@ -364,7 +364,7 @@ def main():
           'def shell_target' in shell_arg and 'target += os.sep' in shell_arg,
           '' if shell_arg else 'Scripts/shell_arg.py is missing')
     raw_strip = []
-    for name in destructive + ('PACK.PYW',):
+    for name in destructive:
         worker, _ = read_text(os.path.join(ROOT, 'Scripts', name))
         if 'shell_target(' not in worker or "sys.argv[1].strip('\"')" in worker:
             raw_strip.append(name)
@@ -427,7 +427,7 @@ def main():
     check('extracted ownership does not reappear in SAITULS', not resurrected,
           '; '.join(resurrected))
 
-    # Registry structural checks: visible leaves. Scope is the 14 install regs
+    # Registry structural checks: visible leaves. Scope is the 12 install regs
     # (legacy FFMPEG.REG excluded by install_regs), but GIF quality defects
     # and executable-leaf coverage are proven against the canonical
     # Registry/FFMPEG_MENU.REG. Every visible leaf must have a real command.

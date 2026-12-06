@@ -50,11 +50,12 @@ Check 'settings under LOCALAPPDATA' ($src -match 'SAITULS\\SAIPATCH')
 # 6. Test Sound does not consume a completion episode (no sound-sink writes).
 Check 'Test Sound playback only' ($src -match 'Invoke-TestSound' -and $src -notmatch 'SAIPATCH_SOUND_SINK')
 
-# 7. SAITULS Tools tab launches settings.ps1 (source shape in SAITULS.cs).
+# 7. SAIPATCH is standalone: the former Tools tab buttons are gone, and the
+#    settings window still ships as a direct script.
 $cs = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '..\SAITULS.cs')
-Check 'SAITULS Tools button OpenCode Settings' ($cs -match '"OpenCode Settings"')
-Check 'SAITULS launches settings.ps1' ($cs -match 'settings\.ps1')
-Check 'SAITULS keeps OpenCode Patcher' ($cs -match '"OpenCode Patcher"')
+Check 'SAITULS no longer exposes OpenCode Settings' ($cs -notmatch '"OpenCode Settings"')
+Check 'SAITULS no longer exposes OpenCode Patcher' ($cs -notmatch '"OpenCode Patcher"')
+Check 'settings.ps1 remains shipped' (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\Scripts\saipatch\settings.ps1'))
 
 Write-Host ''
 Write-Host "PASS=$pass FAIL=$fail"

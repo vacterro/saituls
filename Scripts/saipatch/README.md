@@ -1,8 +1,9 @@
 # SAIPATCH
 
 Standalone patch-management subtool for the locally installed OpenCode client.
-Owned by SAITULS, shipped under `Scripts\saipatch\`, launched from SAITULS's
-Tools tab (**OpenCode Patcher**). No SAICONT dependency, no network, no
+Owned by SAITULS and shipped under `Scripts\saipatch\`; the former Tools-tab
+buttons (**OpenCode Patcher**, Settings and Queue Viewer) are no longer
+exposed, so run the scripts directly. No SAICONT dependency, no network, no
 telemetry, no credentials anywhere.
 
 ## What it is
@@ -74,7 +75,6 @@ probe.
 
 ## Complete removal
 
-SAITULS Tools → OpenCode Patcher → `R` (Restore). Or:
 `powershell -File Scripts\saipatch\patcher.ps1 -Command Restore`. Restore
 removes the staged plugin files, prunes the now-empty directory, clears the
 state entry, and leaves backups for audit.

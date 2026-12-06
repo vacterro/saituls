@@ -92,7 +92,6 @@ Keyboard: `Ctrl+1`…`Ctrl+6` switches tabs, `Tab`/`Shift+Tab` moves focus, `Ent
 | Merge audio tracks | Merges two audio tracks inside the selected media file, preserving video stream |
 | Repair MKV | Re-muxes MKV to MP4 or encodes to AV1 |
 | Create project folders | Creates `_new_project` with `ae`, `c4d`, `_input`, `_output` subfolders |
-| Pack file/folder | Moves the item into a new adjacent folder `<name>_Packed`; adds a counter if name exists |
 | PowerShell as admin | Opens PowerShell as administrator in the selected folder |
 | Take ownership | Assigns the current user as owner of the selected item |
 | Show / hide files | Toggles hidden file visibility in Explorer |
@@ -108,7 +107,6 @@ The **Tools** tab contains:
 - YouTube audio/video download — picks a destination folder first, then reads clipboard links
 - Audio track merging
 - Project skeleton creation
-- Pack single file or whole folder
 - Delete empty folders, duplicates, junk and nested same-name items
 - PowerShell as administrator
 - **Scenarios** — opens the dedicated scenario launcher (below)
@@ -557,7 +555,8 @@ its code, so a cancelled UAC prompt is never mistaken for a finished install.
 Build on Windows with the built-in .NET Framework 4.x compiler:
 
 ```cmd
-C:\Windows\Microsoft.NET\Framework644.0.30319\csc.exe -nologo -target:winexe -out:SAITULS.exe -optimize+ -r:System.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll -r:System.Web.Extensions.dll SAITULS.cs FolderAutomation\*.cs
+C:\Windows\Microsoft.NET\Framework64
+4.0.30319\csc.exe -nologo -target:winexe -out:SAITULS.exe -optimize+ -r:System.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll -r:System.Web.Extensions.dll SAITULS.cs FolderAutomation\*.cs
 ```
 
 The `i18n\strings` folder holds 33 string bundles. The ready-made registry locale is currently included for Estonian; others are generated on demand via `i18n\tools\gen_locale_reg.py <locale> [--out DIR]`. The generator is fail-closed: a mapped label that is missing from its `.reg`, or a bundle key that no longer exists, exits nonzero and publishes nothing, and a successful run replaces the destination directory atomically rather than writing into it file by file.
@@ -591,7 +590,7 @@ SAITULS/
 ├── tests/test_shell_menu.ps1     # Explorer menu launch + argument contract
 ├── tests/test_import_safe.ps1    # %%ROOT%% reg import actually writes
 ├── tests/test_self_elevation_result.ps1  # Elevated child result reaches the caller
-├── Scripts/saipatch/               # SAIPATCH: OpenCode patch manager (Tools tab)
+├── Scripts/saipatch/               # SAIPATCH engine (standalone; clipboard+ used by Safe Copy)
 ├── Scripts/secure_apps/            # Secure Apps: FIDO2-gated protected applications (Tools tab)
 ├── Scripts/consoles/               # AI consoles: non-elevated Claude 1/2 + Antigravity launcher, optional shared accounts
 ├── Scripts/accounts/               # SAI Accounts: optional shared account control plane (Accounts tab)
